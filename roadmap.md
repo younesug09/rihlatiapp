@@ -12,3 +12,5 @@
 - [ ] Translate remaining legacy Arabic-only screens; Arabic/French/English switching, RTL/LTR, persistence, pitch, and new dashboard navigation are complete.
 - [x] Build the responsive `/pitch` Master 2 defense page covering the problem, solution, ecosystem, booking verification, stack, and future vision.
 - [x] Add responsive mobile navigation, skeletons, empty/error states, and toast feedback across the completed user actions.
+- [x] Upgrade the shared customer/agency voucher with complete booking, payment, branding, print, and downloadable PDF details.
+- [x] Verify voucher access and PDF download as both the demo traveler and demo agency.

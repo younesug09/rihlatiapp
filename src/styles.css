@@ -166,3 +166,108 @@
     -webkit-font-smoothing: antialiased;
   }
 }
+
+/* The voucher stays light and print-ready even when the app is in night mode. */
+.voucher-paper {
+  --voucher-primary: #0e7a5b;
+  --voucher-primary-dark: #084f3d;
+  --voucher-accent: #d97706;
+  --voucher-paper: #ffffff;
+  --voucher-soft: #f1f8f5;
+  --voucher-ink: #1f2937;
+  --voucher-muted: #5d6b67;
+  --voucher-border: #d4ebe3;
+  --voucher-on-primary: #ffffff;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--voucher-border);
+  border-radius: 1.5rem;
+  background: var(--voucher-paper);
+  color: var(--voucher-ink);
+  box-shadow: 0 24px 70px -36px rgb(14 122 91 / 0.5);
+  color-scheme: light;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.voucher-masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: linear-gradient(120deg, var(--voucher-primary-dark), var(--voucher-primary));
+  color: var(--voucher-on-primary);
+}
+.voucher-logo-plate {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 1rem;
+  background: var(--voucher-on-primary);
+  padding: 0.35rem;
+}
+.voucher-masthead-subtitle { color: rgb(255 255 255 / 0.78); }
+.voucher-confirmed-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid rgb(255 255 255 / 0.35);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.12);
+  padding: 0.5rem 0.8rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.voucher-gold-line { height: 4px; background: var(--voucher-accent); }
+.voucher-reference-block {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--voucher-border);
+  background: var(--voucher-soft);
+  padding: 1.25rem 1.5rem;
+}
+.voucher-reference { margin-top: 0.25rem; color: var(--voucher-primary); font-size: 1.5rem; font-weight: 900; letter-spacing: 0.04em; }
+.voucher-issued { text-align: end; }
+.voucher-body { padding: 1.25rem 1.5rem 1.5rem; }
+.voucher-section { border: 1px solid var(--voucher-border); border-radius: 1rem; padding: 1rem; background: var(--voucher-paper); }
+.voucher-section-title { display: flex; align-items: center; gap: 0.45rem; color: var(--voucher-primary); font-size: 0.85rem; font-weight: 900; }
+.voucher-label { color: var(--voucher-muted); font-size: 0.68rem; font-weight: 600; }
+.voucher-value { color: var(--voucher-ink); font-size: 0.82rem; font-weight: 700; }
+.voucher-trip-title { color: var(--voucher-ink); font-size: 1.1rem; font-weight: 900; }
+.voucher-payment-table > div { display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 1px dashed var(--voucher-border); padding: 0.55rem 0; font-size: 0.8rem; }
+.voucher-payment-table dt { color: var(--voucher-muted); }
+.voucher-payment-table dd { color: var(--voucher-ink); font-weight: 800; white-space: nowrap; }
+.voucher-payment-table .voucher-payment-total { margin: 0.25rem -0.65rem; border: 0; border-radius: 0.7rem; background: var(--voucher-soft); padding: 0.75rem 0.65rem; }
+.voucher-payment-table .voucher-payment-total dt,
+.voucher-payment-table .voucher-payment-total dd { color: var(--voucher-primary); font-size: 1rem; font-weight: 900; }
+.voucher-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem; margin-top: 1rem; border-top: 2px solid var(--voucher-primary); padding-top: 1.25rem; }
+.voucher-muted { color: var(--voucher-muted); }
+.voucher-status-chip { display: inline-flex; align-items: center; gap: 0.3rem; border-radius: 999px; background: var(--voucher-soft); padding: 0.35rem 0.65rem; color: var(--voucher-primary); font-size: 0.68rem; font-weight: 800; }
+.voucher-qr-wrap { flex-shrink: 0; border: 1px solid var(--voucher-border); border-radius: 0.85rem; background: var(--voucher-paper); padding: 0.65rem; color: var(--voucher-primary); }
+
+@page { size: A4; margin: 10mm; }
+@media print {
+  html:has(#booking-voucher),
+  body:has(#booking-voucher),
+  body:has(#booking-voucher) > div,
+  body:has(#booking-voucher) > div > div,
+  body:has(#booking-voucher) main { background: #ffffff !important; color-scheme: light; }
+  body:has(#booking-voucher) * { visibility: hidden !important; }
+  body:has(#booking-voucher) #booking-voucher,
+  body:has(#booking-voucher) #booking-voucher * { visibility: visible !important; }
+  body:has(#booking-voucher) #booking-voucher {
+    position: absolute !important;
+    inset: 0 auto auto 0 !important;
+    width: 270mm !important;
+    max-width: none !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    zoom: 0.65;
+  }
+  .voucher-section, .voucher-footer { break-inside: avoid; }
+}
