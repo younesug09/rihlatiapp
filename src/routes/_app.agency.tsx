@@ -1,4 +1,4 @@
-import { createFileRoute, Outlet, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Outlet, Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { LayoutDashboard, Map, CalendarCheck } from "lucide-react";
 import { useRole } from "@/hooks/useRole";
@@ -21,20 +21,25 @@ function AgencyLayout() {
   const { tr } = useLanguage();
   const { user, isAgency, isAdmin, loading } = useRole();
   const navigate = useNavigate();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const isBookingsPath = pathname.startsWith("/agency/bookings");
+  const canManageAgency = isAgency || isAdmin;
 
   useEffect(() => {
     if (loading) return;
     if (!user) navigate({ to: "/auth" });
-    else if (!isAgency && !isAdmin) navigate({ to: "/home" });
-  }, [user, isAgency, isAdmin, loading, navigate]);
+    else if (!isBookingsPath && !canManageAgency) navigate({ to: "/home" });
+  }, [user, canManageAgency, isBookingsPath, loading, navigate]);
 
-  if (loading || !user) {
+  if (loading || !user || (!isBookingsPath && !canManageAgency)) {
     return <div className="p-10 text-center text-muted-foreground">...</div>;
   }
 
   const tabs = [
-    { to: "/agency" as const, icon: LayoutDashboard, label: tr("اللوحة", "Tableau de bord", "Dashboard") },
-    { to: "/agency/trips" as const, icon: Map, label: tr("الرحلات", "Voyages", "Trips") },
+    ...(canManageAgency ? [
+      { to: "/agency" as const, icon: LayoutDashboard, label: tr("اللوحة", "Tableau de bord", "Dashboard") },
+      { to: "/agency/trips" as const, icon: Map, label: tr("الرحلات", "Voyages", "Trips") },
+    ] : []),
     { to: "/agency/bookings" as const, icon: CalendarCheck, label: tr("الحجوزات", "Réservations", "Bookings") },
   ];
 

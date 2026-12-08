@@ -41,6 +41,7 @@ import { Route as AppAgenciesSlugRouteImport } from './routes/_app.agencies.$slu
 import { Route as AppAgencyIndexRouteImport } from './routes/_app.agency.index'
 import { Route as AppAgencyBookingsRouteImport } from './routes/_app.agency.bookings'
 import { Route as AppAgencyTripsRouteImport } from './routes/_app.agency.trips'
+import { Route as AppBookingsIdRouteImport } from './routes/_app.bookings.$id'
 import { Route as AppDashboardIndexRouteImport } from './routes/_app.dashboard.index'
 import { Route as AppDashboardAdminRouteImport } from './routes/_app.dashboard.admin'
 import { Route as AppDashboardAgencyRouteImport } from './routes/_app.dashboard.agency'
@@ -216,6 +217,11 @@ const AppAgencyTripsRoute = AppAgencyTripsRouteImport.update({
   path: '/trips',
   getParentRoute: () => AppAgencyRoute,
 } as any)
+const AppBookingsIdRoute = AppBookingsIdRouteImport.update({
+  id: '/bookings/$id',
+  path: '/bookings/$id',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppDashboardIndexRoute = AppDashboardIndexRouteImport.update({
   id: '/dashboard/',
   path: '/dashboard/',
@@ -323,6 +329,7 @@ export interface FileRoutesByFullPath {
   '/agencies/$slug': typeof AppAgenciesSlugRoute
   '/agency/bookings': typeof AppAgencyBookingsRoute
   '/agency/trips': typeof AppAgencyTripsRoute
+  '/bookings/$id': typeof AppBookingsIdRoute
   '/dashboard/admin': typeof AppDashboardAdminRoute
   '/dashboard/agency': typeof AppDashboardAgencyRoute
   '/dashboard/customer': typeof AppDashboardCustomerRoute
@@ -369,6 +376,7 @@ export interface FileRoutesByTo {
   '/agencies/$slug': typeof AppAgenciesSlugRoute
   '/agency/bookings': typeof AppAgencyBookingsRoute
   '/agency/trips': typeof AppAgencyTripsRoute
+  '/bookings/$id': typeof AppBookingsIdRoute
   '/dashboard/admin': typeof AppDashboardAdminRoute
   '/dashboard/agency': typeof AppDashboardAgencyRoute
   '/dashboard/customer': typeof AppDashboardCustomerRoute
@@ -419,6 +427,7 @@ export interface FileRoutesById {
   '/_app/agencies/$slug': typeof AppAgenciesSlugRoute
   '/_app/agency/bookings': typeof AppAgencyBookingsRoute
   '/_app/agency/trips': typeof AppAgencyTripsRoute
+  '/_app/bookings/$id': typeof AppBookingsIdRoute
   '/_app/dashboard/admin': typeof AppDashboardAdminRoute
   '/_app/dashboard/agency': typeof AppDashboardAgencyRoute
   '/_app/dashboard/customer': typeof AppDashboardCustomerRoute
@@ -469,6 +478,7 @@ export interface FileRouteTypes {
     | '/agencies/$slug'
     | '/agency/bookings'
     | '/agency/trips'
+    | '/bookings/$id'
     | '/dashboard/admin'
     | '/dashboard/agency'
     | '/dashboard/customer'
@@ -515,6 +525,7 @@ export interface FileRouteTypes {
     | '/agencies/$slug'
     | '/agency/bookings'
     | '/agency/trips'
+    | '/bookings/$id'
     | '/dashboard/admin'
     | '/dashboard/agency'
     | '/dashboard/customer'
@@ -564,6 +575,7 @@ export interface FileRouteTypes {
     | '/_app/agencies/$slug'
     | '/_app/agency/bookings'
     | '/_app/agency/trips'
+    | '/_app/bookings/$id'
     | '/_app/dashboard/admin'
     | '/_app/dashboard/agency'
     | '/_app/dashboard/customer'
@@ -816,6 +828,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAgencyTripsRouteImport
       parentRoute: typeof AppAgencyRoute
     }
+    '/_app/bookings/$id': {
+      id: '/_app/bookings/$id'
+      path: '/bookings/$id'
+      fullPath: '/bookings/$id'
+      preLoaderRoute: typeof AppBookingsIdRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/dashboard/': {
       id: '/_app/dashboard/'
       path: '/dashboard'
@@ -1035,6 +1054,7 @@ interface AppRouteChildren {
   AppVerifyRoute: typeof AppVerifyRouteWithChildren
   AppWilayasRoute: typeof AppWilayasRouteWithChildren
   AppAgenciesSlugRoute: typeof AppAgenciesSlugRoute
+  AppBookingsIdRoute: typeof AppBookingsIdRoute
   AppDashboardAdminRoute: typeof AppDashboardAdminRoute
   AppDashboardAgencyRoute: typeof AppDashboardAgencyRoute
   AppDashboardCustomerRoute: typeof AppDashboardCustomerRoute
@@ -1067,6 +1087,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppVerifyRoute: AppVerifyRouteWithChildren,
   AppWilayasRoute: AppWilayasRouteWithChildren,
   AppAgenciesSlugRoute: AppAgenciesSlugRoute,
+  AppBookingsIdRoute: AppBookingsIdRoute,
   AppDashboardAdminRoute: AppDashboardAdminRoute,
   AppDashboardAgencyRoute: AppDashboardAgencyRoute,
   AppDashboardCustomerRoute: AppDashboardCustomerRoute,
