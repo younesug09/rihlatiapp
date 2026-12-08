@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Fix only the three selected profile, review, and community-file read findings; live owner/other-account/anonymous regression tests and booking fallback tests pass.
+
 - [x] Allow every signed-in role to open booking lists and details, with clearly labeled read-only demo bookings only when the database list is empty; typecheck and fallback tests pass.
 - [ ] Verify booking lists and details in a signed-in browser; waiting on permitted test-account access.
 - [x] Build `/discover` with interactive map, filters, destination cards, and detail pages.

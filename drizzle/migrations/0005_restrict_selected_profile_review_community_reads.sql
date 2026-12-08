@@ -1,0 +1,7 @@
+ALTER POLICY "Profiles are viewable by everyone" ON public.profiles TO authenticated USING (id = (SELECT auth.uid()));
+ALTER POLICY "Reviews are viewable by everyone" ON public.reviews TO authenticated USING (user_id = (SELECT auth.uid()));
+CREATE POLICY "Agencies read reviews of their services" ON public.reviews FOR SELECT TO authenticated USING (EXISTS (SELECT 1 FROM public.agencies a WHERE a.id = reviews.agency_id AND a.owner_id = (SELECT auth.uid())));
+CREATE VIEW public.public_review_summaries WITH (security_barrier = true) AS SELECT id, rating, comment, created_at FROM public.reviews;
+COMMENT ON VIEW public.public_review_summaries IS 'Intentional owner-executed public projection for testimonials: never add customer, booking, agency, or trip identifiers or private profile fields.';
+GRANT SELECT ON public.public_review_summaries TO anon, authenticated, service_role;
+ALTER POLICY "Community read for signed in" ON storage.objects TO authenticated USING (bucket_id = 'community' AND (owner_id = (SELECT auth.uid())::text OR (storage.foldername(name))[1] = (SELECT auth.uid())::text OR public.has_role((SELECT auth.uid()), 'admin') OR EXISTS (SELECT 1 FROM public.community_posts p WHERE p.status = 'approved' AND p.image_url = objects.name AND p.user_id::text = (storage.foldername(objects.name))[1])));

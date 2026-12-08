@@ -36,6 +36,13 @@
       "when": 1791911333271,
       "tag": "0004_harden_definer_function_grants",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796689225470,
+      "tag": "0005_restrict_selected_profile_review_community_reads",
+      "breakpoints": true
     }
   ]
 }

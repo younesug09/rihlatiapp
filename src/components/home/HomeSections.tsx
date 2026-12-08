@@ -212,7 +212,7 @@ export function Testimonials() {
   const [list, setList] = useState<Review[] | null>(null);
   useEffect(() => {
     supabase
-      .from("reviews")
+      .from("public_review_summaries")
       .select("id, rating, comment, created_at")
       .not("comment", "is", null)
       .gte("rating", 4)
