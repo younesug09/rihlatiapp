@@ -50,6 +50,7 @@ import { Route as AppDestinationsIdRouteImport } from './routes/_app.destination
 import { Route as AppDiscoverIndexRouteImport } from './routes/_app.discover.index'
 import { Route as AppDiscoverIdRouteImport } from './routes/_app.discover.$id'
 import { Route as AppMagazineSlugRouteImport } from './routes/_app.magazine.$slug'
+import { Route as AppProfileIndexRouteImport } from './routes/_app.profile.index'
 import { Route as AppProfileBookingsRouteImport } from './routes/_app.profile.bookings'
 import { Route as AppProfileHelpRouteImport } from './routes/_app.profile.help'
 import { Route as AppProfileLanguageRouteImport } from './routes/_app.profile.language'
@@ -262,6 +263,11 @@ const AppMagazineSlugRoute = AppMagazineSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => AppMagazineRoute,
 } as any)
+const AppProfileIndexRoute = AppProfileIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppProfileRoute,
+} as any)
 const AppProfileBookingsRoute = AppProfileBookingsRouteImport.update({
   id: '/bookings',
   path: '/bookings',
@@ -345,6 +351,7 @@ export interface FileRoutesByFullPath {
   '/agency/': typeof AppAgencyIndexRoute
   '/dashboard/': typeof AppDashboardIndexRoute
   '/discover/': typeof AppDiscoverIndexRoute
+  '/profile/': typeof AppProfileIndexRoute
   '/verify/booking/$id': typeof AppVerifyBookingIdRoute
 }
 export interface FileRoutesByTo {
@@ -368,7 +375,6 @@ export interface FileRoutesByTo {
   '/passport': typeof AppPassportRoute
   '/pitch': typeof AppPitchRoute
   '/plan': typeof AppPlanRoute
-  '/profile': typeof AppProfileRouteWithChildren
   '/stays': typeof AppStaysRoute
   '/trust': typeof AppTrustRoute
   '/verify': typeof AppVerifyRouteWithChildren
@@ -392,6 +398,7 @@ export interface FileRoutesByTo {
   '/agency': typeof AppAgencyIndexRoute
   '/dashboard': typeof AppDashboardIndexRoute
   '/discover': typeof AppDiscoverIndexRoute
+  '/profile': typeof AppProfileIndexRoute
   '/verify/booking/$id': typeof AppVerifyBookingIdRoute
 }
 export interface FileRoutesById {
@@ -443,6 +450,7 @@ export interface FileRoutesById {
   '/_app/agency/': typeof AppAgencyIndexRoute
   '/_app/dashboard/': typeof AppDashboardIndexRoute
   '/_app/discover/': typeof AppDiscoverIndexRoute
+  '/_app/profile/': typeof AppProfileIndexRoute
   '/_app/verify/booking/$id': typeof AppVerifyBookingIdRoute
 }
 export interface FileRouteTypes {
@@ -494,6 +502,7 @@ export interface FileRouteTypes {
     | '/agency/'
     | '/dashboard/'
     | '/discover/'
+    | '/profile/'
     | '/verify/booking/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -517,7 +526,6 @@ export interface FileRouteTypes {
     | '/passport'
     | '/pitch'
     | '/plan'
-    | '/profile'
     | '/stays'
     | '/trust'
     | '/verify'
@@ -541,6 +549,7 @@ export interface FileRouteTypes {
     | '/agency'
     | '/dashboard'
     | '/discover'
+    | '/profile'
     | '/verify/booking/$id'
   id:
     | '__root__'
@@ -591,6 +600,7 @@ export interface FileRouteTypes {
     | '/_app/agency/'
     | '/_app/dashboard/'
     | '/_app/discover/'
+    | '/_app/profile/'
     | '/_app/verify/booking/$id'
   fileRoutesById: FileRoutesById
 }
@@ -891,6 +901,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppMagazineSlugRouteImport
       parentRoute: typeof AppMagazineRoute
     }
+    '/_app/profile/': {
+      id: '/_app/profile/'
+      path: '/'
+      fullPath: '/profile/'
+      preLoaderRoute: typeof AppProfileIndexRouteImport
+      parentRoute: typeof AppProfileRoute
+    }
     '/_app/profile/bookings': {
       id: '/_app/profile/bookings'
       path: '/bookings'
@@ -991,6 +1008,7 @@ interface AppProfileRouteChildren {
   AppProfileLanguageRoute: typeof AppProfileLanguageRoute
   AppProfileNotificationsRoute: typeof AppProfileNotificationsRoute
   AppProfileSettingsRoute: typeof AppProfileSettingsRoute
+  AppProfileIndexRoute: typeof AppProfileIndexRoute
 }
 
 const AppProfileRouteChildren: AppProfileRouteChildren = {
@@ -999,6 +1017,7 @@ const AppProfileRouteChildren: AppProfileRouteChildren = {
   AppProfileLanguageRoute: AppProfileLanguageRoute,
   AppProfileNotificationsRoute: AppProfileNotificationsRoute,
   AppProfileSettingsRoute: AppProfileSettingsRoute,
+  AppProfileIndexRoute: AppProfileIndexRoute,
 }
 
 const AppProfileRouteWithChildren = AppProfileRoute._addFileChildren(

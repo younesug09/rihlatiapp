@@ -328,7 +328,7 @@ function TravelDocument() {
                 <span className="voucher-status-chip"><CheckCircle2 className="h-3.5 w-3.5" />{status}</span>
                 <span className="voucher-status-chip">{paymentStatus}</span>
               </div>
-              <p className="voucher-muted mt-5 text-[10px] leading-5">{tr("وثيقة صادرة عن منصة رحلتي — ليست وثيقة رسمية حكومية. تُطبق شروط الإلغاء والاسترجاع الموضحة عند الحجز.", "Document émis par Rihlaty — ce n'est pas un document gouvernemental officiel. Les conditions d'annulation affichées lors de la réservation s'appliquent.", "Issued by Rihlaty — not an official government document. The cancellation terms shown at booking apply.")}</p>
+              <p className="voucher-muted mt-5 text-[10px] leading-5">{tr("وثيقة صادرة عن منصة رحلتي — ليست وثيقة رسمية حكومية. الإلغاء قبل المغادرة بـ48 ساعة أو أكثر: استرجاع كامل؛ أقل من 48 ساعة: غرامة 15% من السعر الأساسي (10% للوكالة و5% للمنصة).", "Document émis par Rihlaty — ce n'est pas un document gouvernemental officiel. Annulation au moins 48 h avant le départ : remboursement intégral ; moins de 48 h : pénalité de 15 % du prix de base (10 % agence, 5 % plateforme).", "Issued by Rihlaty — not an official government document. Cancellation at least 48 hours before departure: full refund; under 48 hours: 15% of base price penalty (10% agency, 5% platform).")}</p>
             </div>
             <div className="voucher-qr-wrap">
               {qr ? <img src={qr} alt={tr("رمز التحقق من الحجز", "QR code de vérification", "Booking verification QR code")} className="h-28 w-28" /> : <div className="grid h-28 w-28 place-items-center"><QrCode className="h-10 w-10" /></div>}

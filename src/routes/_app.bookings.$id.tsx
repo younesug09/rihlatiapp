@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Building2, CalendarDays, CreditCard, FileCheck2, MapPin, ShieldCheck, UserRound, Users } from "lucide-react";
 import { useEffect, useState } from "react";
+import { CancelBooking } from "@/components/bookings/CancelBooking";
+import { ReceiptStatus } from "@/components/bookings/ReceiptStatus";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
 import { useLanguage } from "@/hooks/useLanguage";
@@ -25,6 +27,13 @@ export const Route = createFileRoute("/_app/bookings/$id")({
 
 type BookingDetails = {
   id: string;
+  user_id?: string;
+  traveler_phone?: string | null;
+  cancellation_reason?: string | null;
+  refund_amount?: number | null;
+  agency_fee?: number | null;
+  agency_payout?: number | null;
+  payment_method?: string | null;
   booking_ref: string | null;
   status: string;
   payment_status: string;
@@ -48,6 +57,7 @@ function BookingDetailsPage() {
   const { tr, lang } = useLanguage();
   const [booking, setBooking] = useState<BookingDetails | null>(null);
   const [loading, setLoading] = useState(true);
+  const [revision, setRevision] = useState(0);
 
   useEffect(() => {
     if (authLoading) return;
@@ -68,7 +78,7 @@ function BookingDetailsPage() {
     void (async () => {
       const { data } = await supabase
         .from("bookings")
-        .select("id, booking_ref, status, payment_status, check_in, check_out, guests, total_price, base_price, service_fee, notes, created_at, traveler_name, trips(title, destination, departure_date), agencies(name)")
+        .select("id, user_id, traveler_phone, cancellation_reason, refund_amount, agency_fee, agency_payout, payment_method, booking_ref, status, payment_status, check_in, check_out, guests, total_price, base_price, service_fee, notes, created_at, traveler_name, trips(title, destination, departure_date), agencies(name)")
         .eq("id", id)
         .maybeSingle();
       if (!active) return;
@@ -79,7 +89,12 @@ function BookingDetailsPage() {
     return () => {
       active = false;
     };
-  }, [authLoading, id, user]);
+  }, [authLoading, id, user, revision]);
+  useEffect(() => {
+    if (!user || getDemoBooking(id)) return;
+    const channel = supabase.channel(`booking-detail-${id}`).on("postgres_changes", { event: "UPDATE", schema: "public", table: "bookings", filter: `id=eq.${id}` }, () => setRevision(v => v + 1)).subscribe();
+    return () => { void supabase.removeChannel(channel); };
+  }, [user, id]);
 
   if (!authLoading && !user) {
     return (
@@ -108,7 +123,7 @@ function BookingDetailsPage() {
 
   const locale = lang === "ar" ? "ar-DZ" : lang === "fr" ? "fr-FR" : "en-GB";
   const issuedAt = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" }).format(new Date(booking.created_at));
-  const money = (value: number) => `${value.toLocaleString(locale)} ${tr("دج", "DZD", "DZD")}`;
+  const money = (value: number) => `${value.toLocaleString(locale)} ${tr("د.ج", "DZD", "DZD")}`;
   const canOpenVoucher = !booking.isDemo && ["confirmed", "completed"].includes(booking.status) && booking.booking_ref;
 
   return (
@@ -151,6 +166,10 @@ function BookingDetailsPage() {
 
         {booking.notes && <div className="mt-5"><h2 className="font-black">{tr("ملاحظات", "Notes", "Notes")}</h2><p className="mt-2 text-sm leading-7 text-muted-foreground">{booking.notes}</p></div>}
 
+        <CancelBooking booking={booking} onCancelled={() => setRevision(v => v + 1)} />
+        {!booking.isDemo && ["confirmed", "completed"].includes(booking.status) && <ReceiptStatus bookingId={booking.id} />}
+        {booking.status === "cancelled" && <p className="mt-4 text-sm">{tr("إلغاء الحجز", "Annulation", "Cancellation")}: {booking.cancellation_reason || "—"} · {tr("المبلغ بعد الغرامة", "Montant après pénalité", "Amount after penalty")}: {money(Number(booking.refund_amount ?? 0))}</p>}
+        {booking.traveler_phone && <p className="mt-3 text-sm">{tr("هاتف المسافر", "Téléphone", "Traveler phone")}: {booking.traveler_phone}</p>}
         <div className="mt-6 flex flex-wrap gap-2 border-t border-border pt-5">
           {canOpenVoucher && <Button asChild><Link to="/document" search={{ ref: booking.booking_ref! }}><FileCheck2 className="h-4 w-4" />{tr("فتح قسيمة الحجز", "Ouvrir le voucher", "Open booking voucher")}</Link></Button>}
           {booking.isDemo && <Button asChild variant="outline"><Link to="/discover">{tr("استكشف رحلات حقيقية", "Découvrir de vrais voyages", "Explore real trips")}</Link></Button>}

@@ -43,6 +43,13 @@
       "when": 1796689225470,
       "tag": "0005_restrict_selected_profile_review_community_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796828176820,
+      "tag": "0006_booking_receipt_fallback_and_admin_summary",
+      "breakpoints": true
     }
   ]
 }

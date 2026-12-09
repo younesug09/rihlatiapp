@@ -25,6 +25,7 @@ export const listAdminUsers = createServerFn({ method: "GET" })
       email: user.email ?? "",
       createdAt: user.created_at,
       fullName: profiles?.find((profile) => profile.id === user.id)?.full_name ?? "",
+      phone: profiles?.find((profile) => profile.id === user.id)?.phone ?? "",
       wilaya: profiles?.find((profile) => profile.id === user.id)?.wilaya ?? "",
       roles: roles?.filter((role) => role.user_id === user.id).map((role) => role.role) ?? [],
     }));

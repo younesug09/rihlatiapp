@@ -1,0 +1,14 @@
+CREATE TABLE public.booking_receipt_logs (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), booking_id uuid NOT NULL UNIQUE REFERENCES public.bookings(id), user_id uuid NOT NULL, status text NOT NULL DEFAULT 'awaiting_email_setup' CHECK(status IN ('awaiting_email_setup','queued','sent','failed')), created_at timestamptz NOT NULL DEFAULT now());
+CREATE INDEX booking_receipt_logs_user_idx ON public.booking_receipt_logs(user_id);
+GRANT SELECT ON public.booking_receipt_logs TO authenticated;
+GRANT ALL ON public.booking_receipt_logs TO service_role;
+ALTER TABLE public.booking_receipt_logs ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Customer and admin read receipt status" ON public.booking_receipt_logs FOR SELECT TO authenticated USING (user_id=(SELECT auth.uid()) OR (SELECT public.has_role((SELECT auth.uid()),'admin')));
+CREATE FUNCTION public.record_booking_receipt_request() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$ BEGIN INSERT INTO public.booking_receipt_logs(booking_id,user_id) VALUES(NEW.id,NEW.user_id) ON CONFLICT(booking_id) DO NOTHING; RETURN NEW; END $$;
+REVOKE EXECUTE ON FUNCTION public.record_booking_receipt_request() FROM PUBLIC, anon, authenticated;
+CREATE TRIGGER bookings_receipt_on_confirmation AFTER UPDATE OF status ON public.bookings FOR EACH ROW WHEN (NEW.status='confirmed' AND OLD.status IS DISTINCT FROM NEW.status) EXECUTE FUNCTION public.record_booking_receipt_request();
+CREATE TRIGGER bookings_receipt_on_confirmed_insert AFTER INSERT ON public.bookings FOR EACH ROW WHEN (NEW.status='confirmed') EXECUTE FUNCTION public.record_booking_receipt_request();
+CREATE FUNCTION public.admin_booking_summary() RETURNS jsonb LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=public AS $$ BEGIN IF auth.uid() IS NULL OR NOT public.has_role(auth.uid(),'admin') THEN RAISE EXCEPTION 'Forbidden'; END IF; RETURN (SELECT jsonb_build_object('total',count(*),'cancelled',count(*) FILTER (WHERE status='cancelled'),'gross',COALESCE(sum(total_price) FILTER (WHERE status IN ('confirmed','completed')),0),'customerFee',COALESCE(sum(service_fee) FILTER (WHERE status IN ('confirmed','completed')),0),'agencyFee',COALESCE(sum(agency_fee) FILTER (WHERE status IN ('confirmed','completed')),0)) FROM public.bookings); END $$;
+REVOKE EXECUTE ON FUNCTION public.admin_booking_summary() FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.admin_booking_summary() TO authenticated;
+DO $$ BEGIN IF NOT EXISTS(SELECT 1 FROM pg_publication_tables WHERE pubname='supabase_realtime' AND schemaname='public' AND tablename='bookings') THEN ALTER PUBLICATION supabase_realtime ADD TABLE public.bookings; END IF; END $$;

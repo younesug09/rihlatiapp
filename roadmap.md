@@ -18,3 +18,10 @@
 - [x] Add responsive mobile navigation, skeletons, empty/error states, and toast feedback across the completed user actions.
 - [x] Upgrade the shared customer/agency voucher with complete booking, payment, branding, print, and downloadable PDF details.
 - [x] Verify voucher access and PDF download as both the demo traveler and demo agency.
+
+## Current booking updates
+- [ ] Repair account booking navigation and preserve labeled DZD demo fallback.
+- [ ] Share protected cancellation controls with optional reason and immediate refresh.
+- [ ] Add admin booking totals and complete booking/user details.
+- [ ] Record receipt requests at confirmation with honest email-unavailable status.
+- [ ] Enable actual receipt delivery after the owner sets up a sender domain.

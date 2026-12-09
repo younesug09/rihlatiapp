@@ -173,6 +173,39 @@ export type Database = {
         }
         Relationships: []
       }
+      booking_receipt_logs: {
+        Row: {
+          booking_id: string
+          created_at: string
+          id: string
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          booking_id: string
+          created_at?: string
+          id?: string
+          status?: string
+          user_id: string
+        }
+        Update: {
+          booking_id?: string
+          created_at?: string
+          id?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "booking_receipt_logs_booking_id_fkey"
+            columns: ["booking_id"]
+            isOneToOne: true
+            referencedRelation: "bookings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       bookings: {
         Row: {
           agency_compensation: number | null
@@ -885,6 +918,7 @@ export type Database = {
       }
     }
     Functions: {
+      admin_booking_summary: { Args: Record<PropertyKey, never>; Returns: Json }
       can_access_booking: {
         Args: { _booking_id: string; _user_id: string }
         Returns: boolean

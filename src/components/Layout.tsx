@@ -1,5 +1,5 @@
 import { Link, Outlet, useRouterState } from "@tanstack/react-router";
-import { Home, Compass, Heart, BedDouble, User, Bell, Moon, Sun } from "lucide-react";
+import { Home, Compass, Heart, BedDouble, User, Bell, Moon, Sun, CalendarCheck } from "lucide-react";
 import { useEffect, useState } from "react";
 import logo from "@/assets/logo.png";
 import { LanguageMenu } from "@/components/LanguageMenu";
@@ -62,6 +62,7 @@ export function Layout() {
           </Link>
 
           <div className="flex items-center gap-1">
+            <Link to="/profile/bookings" aria-label={t("myBookings")} className="grid h-9 w-9 place-items-center rounded-full text-primary"><CalendarCheck className="h-5 w-5" /></Link>
             <LanguageMenu />
             <button
               onClick={toggleTheme}
