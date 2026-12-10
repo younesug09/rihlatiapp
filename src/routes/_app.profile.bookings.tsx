@@ -33,7 +33,8 @@ function BookingsPage() {
   const [error, setError] = useState(false);
 
   const load = useCallback(async () => {
-    if (!user) { setLoading(false); return; }
+    if (authLoading) return;
+    if (!user) { setBookings([]); setLoading(false); return; }
     const [b, o, v] = await Promise.all([
       supabase.from("bookings").select("id, user_id, booking_ref, status, payment_status, check_in, check_out, guests, total_price, base_price, service_fee, refund_amount, penalty_amount, flexstay_status, notes, created_at, trips(title, destination, departure_date), agencies(name)").eq("user_id", user.id).order("created_at", { ascending: false }),
       supabase.from("flexstay_offers").select("id, booking_id, status").eq("status", "pending"),
@@ -41,7 +42,7 @@ function BookingsPage() {
     ]);
     setBookings(b.error ? [] : withBookingFallback((b.data as Booking[] | null) ?? [], demoBookings)); setOffers(o.data ?? []); setVouchers(v.data ?? []);
     setError(Boolean(b.error)); setLoading(false);
-  }, [user]);
+  }, [user, authLoading]);
   useEffect(() => { void load(); }, [load]);
   useEffect(() => {
     if (!user) return;
@@ -66,7 +67,7 @@ function BookingsPage() {
     <h1 className="mb-5 flex items-center gap-2 text-3xl font-black"><CreditCard className="h-7 w-7 text-primary" />{t("myBookings")}</h1>
     {vouchers.length > 0 && <div className="mb-5 rounded-lg border border-accent/40 bg-accent/10 p-4"><p className="flex items-center gap-2 font-bold"><Gift className="h-4 w-4 text-accent" />قسائم الخصم</p><div className="mt-2 flex flex-wrap gap-2">{vouchers.map((v) => <span key={v.id} className={`rounded-full border border-border bg-card px-3 py-1 font-mono text-sm ${v.used_at ? "line-through opacity-60" : ""}`}>{v.code} · {v.percent}%</span>)}</div></div>}
     {!loading && !error && bookings.some((booking) => booking.isDemo) && <div className="mb-5 rounded-lg border border-accent/40 bg-accent/10 p-4 text-sm"><p className="font-bold">{tr("حجوزات تجريبية للعرض", "Réservations de démonstration", "Demo bookings for preview")}</p><p className="mt-1 text-muted-foreground">{tr("لا توجد حجوزات مسجّلة لهذا الحساب؛ هذه أمثلة للقراءة فقط وليست حجوزات حقيقية.", "Aucune réservation enregistrée sur ce compte ; ces exemples sont en lecture seule et ne sont pas réels.", "This account has no saved bookings; these read-only examples are not real bookings.")}</p></div>}
-    {loading ? <div className="space-y-3">{[1,2,3].map((item) => <div key={item} className="h-36 animate-pulse rounded-lg bg-secondary" />)}</div> : error ? <div className="border border-destructive/30 py-12 text-center text-destructive">{t("loadingError")}</div> : bookings.length === 0 ? <div className="border border-dashed border-border py-14 text-center"><Calendar className="mx-auto h-10 w-10 text-muted-foreground" /><p className="mt-3 text-muted-foreground">لا توجد حجوزات بعد</p><Button asChild className="mt-4"><Link to="/discover">{t("exploreNow")}</Link></Button></div> : <div className="space-y-3">{bookings.map((booking) => {
+    {authLoading || loading ? <div className="space-y-3">{[1,2,3].map((item) => <div key={item} className="h-36 animate-pulse rounded-lg bg-secondary" />)}</div> : error ? <div className="border border-destructive/30 py-12 text-center text-destructive">{t("loadingError")}</div> : bookings.length === 0 ? <div className="border border-dashed border-border py-14 text-center"><Calendar className="mx-auto h-10 w-10 text-muted-foreground" /><p className="mt-3 text-muted-foreground">لا توجد حجوزات بعد</p><Button asChild className="mt-4"><Link to="/discover">{t("exploreNow")}</Link></Button></div> : <div className="space-y-3">{bookings.map((booking) => {
       const offer = offers.find((o) => o.booking_id === booking.id);
       return <article key={booking.id} className="rounded-lg border border-border bg-card p-5 shadow-soft">
         <div className="flex flex-wrap items-start justify-between gap-3"><div><div className="flex flex-wrap items-center gap-2"><p className="text-xs font-mono text-muted-foreground">{booking.booking_ref}</p>{booking.isDemo && <span className="rounded-full bg-accent/15 px-2 py-0.5 text-[11px] font-bold text-primary">{tr("تجريبي", "Démo", "Demo")}</span>}</div><h2 className="mt-1 text-lg font-black">{booking.trips?.title ?? booking.notes ?? "حجز رحلتي"}</h2><p className="mt-1 text-sm text-muted-foreground">{booking.agencies?.name ?? booking.trips?.destination ?? "رحلتي"}</p></div><div className="text-end"><p className="text-xs font-bold text-primary">{bookingStatusLabel[booking.status] ?? booking.status}</p><p className="mt-1 text-xs text-muted-foreground">{paymentStatusLabel[booking.payment_status] ?? booking.payment_status}</p>{booking.flexstay_status === "accepted" && <p className="mt-1 text-xs font-bold text-accent">FlexStay VIP</p>}</div></div>

@@ -3,7 +3,7 @@
 - [x] Fix only the three selected profile, review, and community-file read findings; live owner/other-account/anonymous regression tests and booking fallback tests pass.
 
 - [x] Allow every signed-in role to open booking lists and details, with clearly labeled read-only demo bookings only when the database list is empty; typecheck and fallback tests pass.
-- [ ] Verify booking lists and details in a signed-in browser; waiting on permitted test-account access.
+- [x] Verify booking lists and details in a signed-in browser as demo traveler and agency.
 - [x] Build `/discover` with interactive map, filters, destination cards, and detail pages.
 - [x] Secure booking requests, approvals, payment status, signed verification, notifications, and audit history.
 - [x] Build the shared responsive multi-role dashboard shell.
@@ -20,8 +20,8 @@
 - [x] Verify voucher access and PDF download as both the demo traveler and demo agency.
 
 ## Current booking updates
-- [ ] Repair account booking navigation and preserve labeled DZD demo fallback.
-- [ ] Share protected cancellation controls with optional reason and immediate refresh.
-- [ ] Add admin booking totals and complete booking/user details.
-- [ ] Record receipt requests at confirmation with honest email-unavailable status.
+- [x] Repair account booking navigation and preserve labeled DZD demo fallback; verified as traveler and agency.
+- [x] Share protected cancellation controls with optional reason and immediate refresh; unit tests and isolated browser cancellation check pass.
+- [x] Add protected admin booking totals and complete booking/user details; admin screen checked with isolated fixtures, actual admin sign-in not exercised.
+- [x] Record receipt requests at confirmation with honest email-unavailable status; trigger and saved log verified.
 - [ ] Enable actual receipt delivery after the owner sets up a sender domain.

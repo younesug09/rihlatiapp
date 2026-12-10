@@ -81,7 +81,7 @@ export function AdminTripsManager({ agencies, onChange }: { agencies: AgencyOpt[
   </div>;
 }
 
-type UserRow = { id: string; email: string; fullName: string; wilaya: string; roles: string[] };
+type UserRow = { id: string; email: string; fullName: string; wilaya: string; roles: string[]; phone?: string; createdAt?: string };
 type Role = "customer" | "agency" | "admin";
 const topRole = (roles: string[]): Role => roles.includes("admin") ? "admin" : roles.includes("agency") ? "agency" : "customer";
 const roleLabel: Record<Role, string> = { customer: "مسافر", agency: "وكالة", admin: "مدير" };
@@ -128,7 +128,7 @@ export function AdminUsersManager({ users, onChange, onDelete }: { users: UserRo
             <div className="flex gap-2"><Button size="sm" onClick={saveEdit} disabled={busy}><Save className="h-4 w-4" />حفظ</Button><Button size="sm" variant="outline" onClick={() => setEdit(null)}><X className="h-4 w-4" /></Button></div>
           </div>
         : <div key={u.id} className="flex flex-wrap items-center justify-between gap-3 border-b border-border p-4">
-            <div><p className="font-bold">{u.fullName || u.email}</p><p className="text-xs text-muted-foreground">{u.email} · {u.roles.map((r) => roleLabel[r as Role] ?? r).join("، ")}</p></div>
+            <div className="min-w-0 flex-1"><p className="font-bold">{u.fullName || u.email}</p><p className="text-xs text-muted-foreground">{u.email} · {u.roles.map((r) => roleLabel[r as Role] ?? r).join("، ")}</p><details className="mt-3 text-sm"><summary className="cursor-pointer text-primary">تفاصيل المستخدم</summary><dl className="mt-2 space-y-1 break-words"><div><dt className="inline text-muted-foreground">المعرّف: </dt><dd className="inline">{u.id}</dd></div><div><dt className="inline text-muted-foreground">الهاتف: </dt><dd className="inline">{u.phone || "—"}</dd></div><div><dt className="inline text-muted-foreground">الولاية: </dt><dd className="inline">{u.wilaya || "—"}</dd></div><div><dt className="inline text-muted-foreground">تاريخ التسجيل: </dt><dd className="inline">{u.createdAt || "—"}</dd></div></dl></details></div>
             <div className="flex gap-2">
               <Button size="sm" variant="outline" onClick={() => setEdit({ id: u.id, fullName: u.fullName || u.email.split("@")[0], wilaya: u.wilaya, role: topRole(u.roles) })}><Pencil className="h-4 w-4" />تعديل</Button>
               <Button size="sm" variant="destructive" onClick={() => { if (confirm("حذف هذا الحساب نهائيًا؟")) onDelete(u.id); }}>حذف</Button>
